@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เรียนภาษาอังกฤษด้วยบัตรคำศัพท์ | Learn English Flashcards</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>">
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/script.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🎓 เรียนภาษาอังกฤษ</h1>
+            <p class="subtitle">Learn English with Flashcards</p>
+        </header>
+
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn active" id="flashcard-mode-btn">
+                🎴 บัตรคำศัพท์ (Flashcards)
+            </button>
+            <button class="mode-btn" id="canada-mode-btn">
+                🍁 Canada Trivia & Slideshow
+            </button>
+        </div>
+
+        <!-- Flashcard Game Section -->
+        <div id="flashcard-section">
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-label">คะแนน (Score)</span>
+                <span class="stat-value" id="score">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">ถูก (Correct)</span>
+                <span class="stat-value" id="correct">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">ผิด (Wrong)</span>
+                <span class="stat-value" id="wrong">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">ความก้าวหน้า (Progress)</span>
+                <span class="stat-value" id="progress">0/0</span>
+            </div>
+        </div>
+
+        <div class="category-selector">
+            <label for="category">หมวดหมู่ (Category):</label>
+            <select id="category">
+                <option value="all">ทั้งหมด (All)</option>
+                <option value="greetings">คำทักทาย (Greetings)</option>
+                <option value="daily">ชีวิตประจำวัน (Daily Life)</option>
+                <option value="food">อาหาร (Food)</option>
+                <option value="numbers">ตัวเลข (Numbers)</option>
+                <option value="colors">สี (Colors)</option>
+                <option value="family">ครอบครัว (Family)</option>
+                <option value="travel">การเดินทาง (Travel)</option>
+            </select>
+        </div>
+
+        <div class="game-area">
+            <div class="flashcard" id="flashcard">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <div class="card-image-container">
+                            <img id="card-image" class="card-image" src="" alt="" style="display: none;">
+                            <div class="image-loader" id="image-loader" style="display: none;">Loading image...</div>
+                        </div>
+                        <div class="card-header">English</div>
+                        <div class="card-content" id="english-word">
+                            Click Start to Begin
+                        </div>
+                        <div class="hint" id="hint"></div>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-image-container">
+                            <img id="card-image-back" class="card-image" src="" alt="" style="display: none;">
+                        </div>
+                        <div class="card-header">ภาษาไทย</div>
+                        <div class="card-content" id="thai-word">
+                            คลิกเริ่มเกม
+                        </div>
+                        <div class="pronunciation" id="pronunciation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="btn btn-hint" id="hint-btn" style="display: none;">
+                    💡 ดูรูปภาพ (Show Image Hint)
+                </button>
+                <button class="btn btn-flip" id="flip-btn">
+                    🔄 พลิกบัตร (Flip Card)
+                </button>
+            </div>
+
+            <div class="answer-buttons">
+                <button class="btn btn-wrong" id="wrong-btn">
+                    ❌ ยังไม่จำได้ (Don't Know)
+                </button>
+                <button class="btn btn-correct" id="correct-btn">
+                    ✅ จำได้ (I Know)
+                </button>
+            </div>
+
+            <div class="game-controls">
+                <button class="btn btn-start" id="start-btn">
+                    🎮 เริ่มเกม (Start Game)
+                </button>
+                <button class="btn btn-reset" id="reset-btn">
+                    🔄 เริ่มใหม่ (Reset)
+                </button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>วิธีเล่น (How to Play)</h3>
+            <ol>
+                <li>เลือกหมวดหมู่ที่ต้องการเรียน (Choose a category)</li>
+                <li>คลิก "เริ่มเกม" (Click "Start Game")</li>
+                <li>อ่านคำภาษาอังกฤษและลองนึกคำไทย (Read English word and think of Thai meaning)</li>
+                <li>คลิก "ดูรูปภาพ" ถ้าต้องการคำใบ้ (Click "Show Image Hint" if you need a hint)</li>
+                <li>คลิก "พลิกบัตร" เพื่อดูคำตอบ (Click "Flip Card" to see answer)</li>
+                <li>กดปุ่มว่าจำได้หรือไม่ (Press whether you know it or not)</li>
+            </ol>
+        </div>
+        </div>
+
+        <!-- Canada Trivia & Slideshow Section -->
+        <div id="canada-section" style="display: none;">
+            <div class="canada-container">
+                <!-- Slideshow -->
+                <div class="canada-slideshow">
+                    <h2>🍁 Discover Beautiful Canada</h2>
+                    <div class="slideshow-container">
+                        <div class="slide-image-container">
+                            <img id="slideshow-image" class="slideshow-image" src="" alt="Canada">
+                            <div class="slide-loader" id="slide-loader">Loading beautiful Canada images...</div>
+                        </div>
+                        <div class="slide-caption" id="slide-caption"></div>
+                        <div class="slide-controls">
+                            <button class="btn btn-secondary" id="prev-slide">◀ Previous</button>
+                            <button class="btn btn-secondary" id="pause-slide">⏸ Pause</button>
+                            <button class="btn btn-secondary" id="next-slide">Next ▶</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trivia Game -->
+                <div class="canada-trivia">
+                    <h2>🎯 Canada Trivia Quiz</h2>
+                    <div class="trivia-stats">
+                        <div class="stat">
+                            <span class="stat-label">Score</span>
+                            <span class="stat-value" id="trivia-score">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Progress</span>
+                            <span class="stat-value" id="trivia-progress">0/0</span>
+                        </div>
+                    </div>
+
+                    <div class="trivia-card" id="trivia-card">
+                        <div class="trivia-question" id="trivia-question">
+                            Click "Start Trivia" to begin learning about Canada!
+                        </div>
+                        <div class="trivia-options" id="trivia-options" style="display: none;">
+                            <!-- Options will be dynamically added -->
+                        </div>
+                        <div class="trivia-feedback" id="trivia-feedback"></div>
+                    </div>
+
+                    <div class="trivia-controls">
+                        <button class="btn btn-primary" id="start-trivia-btn">
+                            🎮 Start Trivia
+                        </button>
+                        <button class="btn btn-reset" id="reset-trivia-btn">
+                            🔄 Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>Made with <a href="https://www.haawke.com" target="_blank" rel="noopener noreferrer">Haawke AI</a></p>
+    </footer>
+
+</body>
+
+</html>
